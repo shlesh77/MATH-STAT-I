@@ -1,5 +1,5 @@
 // Offline copy. Every file of one version is stored together, so the app never mixes versions.
-const CACHE = 'mathstat-99d881b299f7', FONTS = 'mathstat-fonts';
+const CACHE = 'mathstat-6cc797faf509', FONTS = 'mathstat-fonts';
 const SHELL = ["./", "app.css", "app.js", "boot.js", "data.bin", "icons/favicon-64.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "manifest.webmanifest", "mathjax/tex-svg.js", "pages/h01.bin", "pages/h02.bin", "pages/h03.bin", "pages/h04.bin", "pages/h05.bin", "pages/h06.bin", "pages/h07.bin", "pages/h08.bin", "pages/h09.bin", "pages/h10.bin", "pages/h11.bin", "pages/h12.bin", "pages/h13.bin", "pages/h14.bin", "pages/h15.bin", "pages/h16.bin", "pages/h17.bin", "pages/h18.bin", "pages/h19.bin", "pages/h20.bin", "pages/h21.bin", "pages/h22.bin", "pages/h23.bin", "pages/h24.bin", "pages/h25.bin", "pages/h26.bin"];
 const fill = () => caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))));
 self.addEventListener('install', e => e.waitUntil(fill().then(() => self.skipWaiting())));
